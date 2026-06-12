@@ -8,12 +8,16 @@
 <meta name="theme-color" content="#06080C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <style>
   * { box-sizing: border-box; }
+  /* grid items must be allowed to shrink below min-content, else the large Syne
+     numbers force each 1fr track wider than its share and overflow on mobile */
+  .num-cell { min-width: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body { margin: 0; background: #06080C; }
   ::selection { background: rgba(52,211,153,0.35); color: #fff; }
@@ -39,6 +43,11 @@
     .foot-row { flex-direction: column !important; align-items: flex-start !important; gap: 22px !important; }
     .cursor { display: none !important; }
   }
+  /* the bold Syne numbers are too wide for a 2-col grid on phones (they overflowed
+     and were clipped). Drop to a single column so the numbers stay large and fit. */
+  @media (max-width: 640px) {
+    .num-grid { grid-template-columns: 1fr !important; }
+  }
   @media (max-width: 560px) {
     .num-cell { padding: 24px 20px !important; }
     .card-pad { padding: 26px 22px !important; }
@@ -51,7 +60,7 @@
 </head>
 <body>
 
-<div id="root" style="background:#06080C; color:#E8EDF2; min-height:100vh; font-family:'Space Grotesk',system-ui,sans-serif; position:relative; overflow-x:clip;">
+<div id="root" style="background:#06080C; color:#E8EDF2; min-height:100vh; font-family:'Satoshi',system-ui,sans-serif; position:relative; overflow-x:clip;">
 
   <!-- custom cursor (desktop only) -->
   <div class="cursor" id="cursorRing" aria-hidden="true" style="position:fixed; top:0; left:0; width:36px; height:36px; border:1px solid rgba(52,211,153,0.65); border-radius:50%; pointer-events:none; z-index:500; opacity:0;"></div>
@@ -67,7 +76,7 @@
     <div id="navBg" aria-hidden="true" style="position:absolute; inset:0; background:rgba(6,8,12,0.78); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,0.07); opacity:0;"></div>
     <div style="position:relative; max-width:1360px; margin:0 auto; padding:0 clamp(20px,4vw,40px); height:76px; display:flex; align-items:center; justify-content:space-between; gap:18px;">
       <a href="#home" style="text-decoration:none; display:flex; align-items:baseline; gap:12px;">
-        <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:19px; color:#E8EDF2; letter-spacing:.02em;">BC<span style="color:#34D399;">.</span></span>
+        <span style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:19px; color:#E8EDF2; letter-spacing:.02em;">BC<span style="color:#34D399;">.</span></span>
         <span class="hide-m" style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#5C6B7E; letter-spacing:.16em;">PORTFOLIO — 2026</span>
       </a>
       <div class="nav-links" style="display:flex; align-items:center; gap:32px;">
@@ -88,12 +97,12 @@
   <!-- mobile menu overlay -->
   <div id="mobileMenu" style="position:fixed; inset:0; z-index:250; background:#06080C; transform:translateY(-102%); transition:transform .65s cubic-bezier(.76,0,.24,1); pointer-events:none; display:flex; flex-direction:column; justify-content:center; padding:100px clamp(24px,7vw,60px) 60px;">
     <div style="display:flex; flex-direction:column; gap:6px;">
-      <a href="#profile" data-menu-link style="text-decoration:none; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">PROFILE</a>
-      <a href="#numbers" data-menu-link style="text-decoration:none; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">NUMBERS</a>
-      <a href="#work" data-menu-link style="text-decoration:none; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">WORK</a>
-      <a href="#stack" data-menu-link style="text-decoration:none; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">STACK</a>
-      <a href="#journey" data-menu-link style="text-decoration:none; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">JOURNEY</a>
-      <a href="#contact" data-menu-link style="text-decoration:none; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#34D399; letter-spacing:-.02em; line-height:1.25;">CONTACT</a>
+      <a href="#profile" data-menu-link style="text-decoration:none; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">PROFILE</a>
+      <a href="#numbers" data-menu-link style="text-decoration:none; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">NUMBERS</a>
+      <a href="#work" data-menu-link style="text-decoration:none; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">WORK</a>
+      <a href="#stack" data-menu-link style="text-decoration:none; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">STACK</a>
+      <a href="#journey" data-menu-link style="text-decoration:none; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#E8EDF2; letter-spacing:-.02em; line-height:1.25;">JOURNEY</a>
+      <a href="#contact" data-menu-link style="text-decoration:none; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,9vw,52px); color:#34D399; letter-spacing:-.02em; line-height:1.25;">CONTACT</a>
     </div>
     <div style="margin-top:48px; display:flex; flex-direction:column; gap:10px;">
       <a href="mailto:bogdan.cotoarba@icloud.com" style="text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:13px; color:#97A6B8;">bogdan.cotoarba@icloud.com</a>
@@ -115,10 +124,10 @@
           OPEN TO SENIOR WORK — CLUJ-NAPOCA, ROMANIA
         </div>
 
-        <h1 aria-label="Bogdan-Nicolae Cotoarba" style="margin:0 0 clamp(28px,4vh,48px); font-family:'Syne',sans-serif; font-weight:800; letter-spacing:-.035em; line-height:.92; color:#E8EDF2;">
-          <span id="heroLine1" aria-hidden="true" style="display:flex; overflow:hidden; font-size:clamp(40px,8.6vw,118px); padding:0.05em 0;"></span>
-          <span id="heroLine2" aria-hidden="true" style="display:flex; overflow:hidden; font-size:clamp(40px,8.6vw,118px); padding:0.05em 0;"></span>
-          <span id="heroLine3" aria-hidden="true" style="display:flex; overflow:hidden; font-size:clamp(40px,8.6vw,118px); padding:0.05em 0;"></span>
+        <h1 aria-label="Bogdan-Nicolae Cotoarba" style="margin:0 0 clamp(28px,4vh,48px); font-family:'Clash Display',sans-serif; font-weight:800; letter-spacing:-.035em; line-height:.92; color:#E8EDF2;">
+          <span id="heroLine1" aria-hidden="true" style="display:flex; overflow:hidden; font-size:clamp(28px,8.6vw,118px); padding:0.05em 0;"></span>
+          <span id="heroLine2" aria-hidden="true" style="display:flex; overflow:hidden; font-size:clamp(28px,8.6vw,118px); padding:0.05em 0;"></span>
+          <span id="heroLine3" aria-hidden="true" style="display:flex; overflow:hidden; font-size:clamp(28px,8.6vw,118px); padding:0.05em 0;"></span>
         </h1>
 
         <div class="hero-sub" style="display:flex; align-items:flex-end; justify-content:space-between; gap:48px; padding-bottom:clamp(36px,6vh,64px);">
@@ -161,7 +170,7 @@
           <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.2em; color:#34D399;">01 — PROFILE</div>
         </div>
         <div>
-          <p data-about-statement style="margin:0 0 44px; font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(26px,3.6vw,46px); line-height:1.18; letter-spacing:-.02em; color:#E8EDF2; text-wrap:pretty;"></p>
+          <p data-about-statement style="margin:0 0 44px; font-family:'Clash Display',sans-serif; font-weight:700; font-size:clamp(26px,3.6vw,46px); line-height:1.18; letter-spacing:-.02em; color:#E8EDF2; text-wrap:pretty;"></p>
           <div class="two-col" style="display:grid; grid-template-columns:1fr 1fr; gap:40px;">
             <p data-fade style="margin:0; font-size:16.5px; line-height:1.7; color:#97A6B8;">Hands-on across the full stack — D365 plugins, Dataverse, and the Power Platform on the business side; Azure Functions, Service Bus, Key Vault, .NET Core APIs, and React on the engineering side.</p>
             <p data-fade style="margin:0; font-size:16.5px; line-height:1.7; color:#97A6B8;">I own architecture decisions and a biweekly release cadence across 16 managed solutions, mentor developers, and recently delivered a complex 80&nbsp;GB CRM On-Premise → Online migration end-to-end.</p>
@@ -175,14 +184,14 @@
       <div style="max-width:1360px; margin:0 auto; padding:0 clamp(20px,4vw,40px);">
         <div data-fade style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.2em; color:#34D399; margin-bottom:40px;">02 — THE SYSTEM IN NUMBERS</div>
         <div class="num-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.08);">
-          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="500" data-suffix="+">500+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">DAILY ACTIVE USERS</div></div>
-          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="170" data-suffix="K+">170K+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">API CALLS / DAY</div></div>
-          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; background:linear-gradient(110deg,#34D399,#34D399 70%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;" data-count="98" data-suffix="%">98%</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">API SUCCESS RATE</div></div>
-          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="12" data-suffix="+">12+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">YEARS — MICROSOFT STACK</div></div>
-          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="5000" data-suffix="+">5,000+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">TOTAL USERS</div></div>
-          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="624" data-suffix="K+">624K+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">EXECUTIONS</div></div>
-          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="125" data-suffix="+">125+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">DATAVERSE ENTITIES</div></div>
-          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="80" data-suffix=" GB+">80 GB+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">CRM DATA MIGRATED</div></div>
+          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="500" data-suffix="+">500+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">DAILY ACTIVE USERS</div></div>
+          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="170" data-suffix="K+">170K+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">API CALLS / DAY</div></div>
+          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; background:linear-gradient(110deg,#34D399,#34D399 70%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;" data-count="98" data-suffix="%">98%</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">API SUCCESS RATE</div></div>
+          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="12" data-suffix="+">12+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">YEARS — MICROSOFT STACK</div></div>
+          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="5000" data-suffix="+">5,000+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">TOTAL USERS</div></div>
+          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="624" data-suffix="K+">624K+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">EXECUTIONS</div></div>
+          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="125" data-suffix="+">125+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">DATAVERSE ENTITIES</div></div>
+          <div class="num-cell" data-fade style="background:#06080C; padding:38px 30px;"><div style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(38px,4.6vw,68px); letter-spacing:-.03em; color:#E8EDF2;" data-count="80" data-suffix=" GB+">80 GB+</div><div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.14em; color:#5C6B7E; margin-top:10px;">CRM DATA MIGRATED</div></div>
         </div>
       </div>
     </section>
@@ -193,24 +202,24 @@
         <div data-fade style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:56px;">
           <div>
             <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.2em; color:#34D399; margin-bottom:18px;">03 — SELECTED WORK</div>
-            <h2 style="margin:0; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,5.5vw,72px); letter-spacing:-.03em; line-height:1; color:#E8EDF2;">CASE STUDIES</h2>
+            <h2 style="margin:0; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,5.5vw,72px); letter-spacing:-.03em; line-height:1; color:#E8EDF2;">CASE STUDIES</h2>
           </div>
           <p style="margin:0; max-width:320px; font-size:14.5px; line-height:1.6; color:#5C6B7E;">Production systems and migrations on Dynamics 365, the Power Platform, and Azure.</p>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:28px;">
 
-          <article data-card class="card-pad" style="position:sticky; top:96px; border:1px solid rgba(255,255,255,0.14); background:linear-gradient(160deg,#0C121B,#0A0F17); padding:clamp(28px,4vw,52px); will-change:transform;">
+          <article data-card data-fade class="card-pad" style="position:relative; border:1px solid rgba(255,255,255,0.14); background:linear-gradient(160deg,#0C121B,#0A0F17); padding:clamp(28px,4vw,52px);">
             <div aria-hidden="true" style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#7CF0A8,#34D399 52%,#1FC8C0);"></div>
             <div class="card-grid" style="display:grid; grid-template-columns:200px 1fr; gap:44px;">
               <div style="display:flex; flex-direction:column; gap:12px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em; color:#5C6B7E;">
-                <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:15px; color:#34D399; letter-spacing:.05em;">001</span>
+                <span style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:15px; color:#34D399; letter-spacing:.05em;">001</span>
                 <span>TECHNICAL LEAD</span>
                 <span>2017 — NOW</span>
                 <span style="display:inline-flex; align-self:flex-start; padding:5px 11px; border:1px solid rgba(52,211,153,0.35); border-radius:999px; color:#34D399; background:rgba(52,211,153,0.08); font-size:10.5px;">FLAGSHIP</span>
               </div>
               <div>
-                <h3 style="margin:0 0 16px; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(24px,3vw,40px); letter-spacing:-.02em; line-height:1.08; color:#E8EDF2;">Enterprise Business System — D365 Online</h3>
+                <h3 style="margin:0 0 16px; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(24px,3vw,40px); letter-spacing:-.02em; line-height:1.08; color:#E8EDF2;">Enterprise Business System — D365 Online</h3>
                 <p style="margin:0 0 24px; font-size:16px; line-height:1.65; color:#97A6B8; max-width:720px;">A production Dynamics 365 platform for a large professional-services enterprise — finance, projects, onboarding, invoicing, and document generation. <strong style="color:#E8EDF2; font-weight:600;">500+ active and 5,000+ total users</strong>, 170K+ daily API calls at 98% success, shipping biweekly across 16 managed solutions under full ALM.</p>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px 28px; margin-bottom:26px;">
                   <div style="border-left:1px solid rgba(255,255,255,0.14); padding-left:14px; font-size:13.5px; line-height:1.55; color:#97A6B8;"><span style="color:#34D399; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; display:block; margin-bottom:4px;">DATA &amp; LOGIC</span>125+ Dataverse entities, plugins in C#/TS, xUnit + FakeXrmEasy test suites.</div>
@@ -232,15 +241,15 @@
             </div>
           </article>
 
-          <article data-card class="card-pad" style="position:sticky; top:118px; border:1px solid rgba(255,255,255,0.14); background:linear-gradient(160deg,#0C121B,#0A0F17); padding:clamp(28px,4vw,52px); will-change:transform;">
+          <article data-card data-fade class="card-pad" style="position:relative; border:1px solid rgba(255,255,255,0.14); background:linear-gradient(160deg,#0C121B,#0A0F17); padding:clamp(28px,4vw,52px);">
             <div class="card-grid" style="display:grid; grid-template-columns:200px 1fr; gap:44px;">
               <div style="display:flex; flex-direction:column; gap:12px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em; color:#5C6B7E;">
-                <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:15px; color:#34D399; letter-spacing:.05em;">002</span>
+                <span style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:15px; color:#34D399; letter-spacing:.05em;">002</span>
                 <span>MIGRATION LEAD</span>
                 <span>END-TO-END</span>
               </div>
               <div>
-                <h3 style="margin:0 0 16px; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(24px,3vw,40px); letter-spacing:-.02em; line-height:1.08; color:#E8EDF2;">CRM On-Premise → D365 Online Migration</h3>
+                <h3 style="margin:0 0 16px; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(24px,3vw,40px); letter-spacing:-.02em; line-height:1.08; color:#E8EDF2;">CRM On-Premise → D365 Online Migration</h3>
                 <p style="margin:0 0 24px; font-size:16px; line-height:1.65; color:#97A6B8; max-width:720px;">Migrated <strong style="color:#E8EDF2; font-weight:600;">80+ GB of CRM data</strong> — users, contacts, accounts, projects, quotes, invoices — plus plugins, workflows, and scheduled jobs, under a compressed timeline. ETL pipelines with SSIS + KingswaySoft, custom data scrambling and validation tooling to protect integrity through cutover. Delivered on plan; transitioned into a long-running support engagement.</p>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
                   <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; padding:6px 12px; border:1px solid rgba(255,255,255,0.12); border-radius:999px; color:#97A6B8;">SSIS</span>
@@ -253,15 +262,15 @@
             </div>
           </article>
 
-          <article data-card class="card-pad" style="position:sticky; top:140px; border:1px solid rgba(255,255,255,0.14); background:linear-gradient(160deg,#0C121B,#0A0F17); padding:clamp(28px,4vw,52px); will-change:transform;">
+          <article data-card data-fade class="card-pad" style="position:relative; border:1px solid rgba(255,255,255,0.14); background:linear-gradient(160deg,#0C121B,#0A0F17); padding:clamp(28px,4vw,52px);">
             <div class="card-grid" style="display:grid; grid-template-columns:200px 1fr; gap:44px;">
               <div style="display:flex; flex-direction:column; gap:12px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em; color:#5C6B7E;">
-                <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:15px; color:#34D399; letter-spacing:.05em;">003</span>
+                <span style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:15px; color:#34D399; letter-spacing:.05em;">003</span>
                 <span>SOLE ENGINEER</span>
                 <span>FULL STACK</span>
               </div>
               <div>
-                <h3 style="margin:0 0 16px; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(24px,3vw,40px); letter-spacing:-.02em; line-height:1.08; color:#E8EDF2;">Time Booking Application</h3>
+                <h3 style="margin:0 0 16px; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(24px,3vw,40px); letter-spacing:-.02em; line-height:1.08; color:#E8EDF2;">Time Booking Application</h3>
                 <p style="margin:0 0 24px; font-size:16px; line-height:1.65; color:#97A6B8; max-width:720px;">Designed, built, and shipped solo: an Azure-hosted <strong style="color:#E8EDF2; font-weight:600;">React + Tailwind</strong> SPA with MSAL auth, a .NET Core Web API, and Azure SQL. A SyncService Function App bridges SQL and Dataverse via SQL, Service Bus, and timer triggers — all service-to-service auth through <strong style="color:#E8EDF2; font-weight:600;">Managed Identity</strong>, no secrets in code or config.</p>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
                   <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; padding:6px 12px; border:1px solid rgba(255,255,255,0.12); border-radius:999px; color:#97A6B8;">REACT</span>
@@ -283,7 +292,7 @@
     <section id="stack" style="padding:clamp(100px,14vw,180px) 0;">
       <div style="max-width:1360px; margin:0 auto; padding:0 clamp(20px,4vw,40px);">
         <div data-fade style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.2em; color:#34D399; margin-bottom:18px;">04 — STACK</div>
-        <h2 data-fade style="margin:0 0 50px; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,5.5vw,72px); letter-spacing:-.03em; line-height:1; color:#E8EDF2;">THE TOOLKIT</h2>
+        <h2 data-fade style="margin:0 0 50px; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,5.5vw,72px); letter-spacing:-.03em; line-height:1; color:#E8EDF2;">THE TOOLKIT</h2>
         <div id="stackList" style="border-top:1px solid rgba(255,255,255,0.1);"></div>
       </div>
     </section>
@@ -292,7 +301,7 @@
     <section id="journey" style="padding:0 0 clamp(100px,14vw,180px); background:#090D13; border-top:1px solid rgba(255,255,255,0.07);">
       <div style="max-width:1360px; margin:0 auto; padding:clamp(80px,10vw,130px) clamp(20px,4vw,40px) 0;">
         <div data-fade style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.2em; color:#34D399; margin-bottom:18px;">05 — JOURNEY</div>
-        <h2 data-fade style="margin:0 0 60px; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(34px,5.5vw,72px); letter-spacing:-.03em; line-height:1; color:#E8EDF2;">12 YEARS, THREE CHAPTERS</h2>
+        <h2 data-fade style="margin:0 0 60px; font-family:'Clash Display',sans-serif; font-weight:800; font-size:clamp(34px,5.5vw,72px); letter-spacing:-.03em; line-height:1; color:#E8EDF2;">12 YEARS, THREE CHAPTERS</h2>
 
         <div data-journey style="position:relative;">
           <div aria-hidden="true" style="position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:rgba(255,255,255,0.1);"></div>
@@ -301,7 +310,7 @@
           <div data-fade class="journey-item" style="position:relative; padding:0 0 56px 48px;">
             <span data-tl-dot style="position:absolute; left:0; top:5px; width:16px; height:16px; border-radius:50%; background:#090D13; border:2px solid rgba(255,255,255,0.2); box-sizing:border-box;"></span>
             <div style="font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.12em; color:#34D399; margin-bottom:10px;">DEC 2017 — PRESENT</div>
-            <h3 style="margin:0 0 4px; font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,24px); letter-spacing:-.01em; color:#E8EDF2;">Microsoft Dynamics 365 Technical Lead / Consultant</h3>
+            <h3 style="margin:0 0 4px; font-family:'Clash Display',sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,24px); letter-spacing:-.01em; color:#E8EDF2;">Microsoft Dynamics 365 Technical Lead / Consultant</h3>
             <div style="font-size:14px; color:#5C6B7E; margin-bottom:14px;">Accesa IT Consulting — Cluj-Napoca</div>
             <p style="margin:0; max-width:720px; font-size:15.5px; line-height:1.65; color:#97A6B8;">Technical leadership of an enterprise D365 Online system — architecture, biweekly delivery cadence, mentoring, and a major cloud migration. The featured case studies belong to this chapter.</p>
           </div>
@@ -309,7 +318,7 @@
           <div data-fade class="journey-item" style="position:relative; padding:0 0 56px 48px;">
             <span data-tl-dot style="position:absolute; left:0; top:5px; width:16px; height:16px; border-radius:50%; background:#090D13; border:2px solid rgba(255,255,255,0.2); box-sizing:border-box;"></span>
             <div style="font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.12em; color:#34D399; margin-bottom:10px;">DEC 2013 — DEC 2017</div>
-            <h3 style="margin:0 0 4px; font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,24px); letter-spacing:-.01em; color:#E8EDF2;">Microsoft SharePoint Developer / Consultant</h3>
+            <h3 style="margin:0 0 4px; font-family:'Clash Display',sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,24px); letter-spacing:-.01em; color:#E8EDF2;">Microsoft SharePoint Developer / Consultant</h3>
             <div style="font-size:14px; color:#5C6B7E; margin-bottom:14px;">Accesa IT Consulting</div>
             <p style="margin:0; max-width:720px; font-size:15.5px; line-height:1.65; color:#97A6B8;">Provider-hosted SharePoint platforms with Azure backends and Azure SQL via Entity Framework; a Service Center solution with a fully code-provisioned data model, custom forms, and per-item permissions.</p>
           </div>
@@ -317,7 +326,7 @@
           <div data-fade class="journey-item" style="position:relative; padding:0 0 56px 48px;">
             <span data-tl-dot style="position:absolute; left:0; top:5px; width:16px; height:16px; border-radius:50%; background:#090D13; border:2px solid rgba(255,255,255,0.2); box-sizing:border-box;"></span>
             <div style="font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.12em; color:#34D399; margin-bottom:10px;">SEP 2012 — DEC 2013</div>
-            <h3 style="margin:0 0 4px; font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,24px); letter-spacing:-.01em; color:#E8EDF2;">SharePoint Developer</h3>
+            <h3 style="margin:0 0 4px; font-family:'Clash Display',sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,24px); letter-spacing:-.01em; color:#E8EDF2;">SharePoint Developer</h3>
             <div style="font-size:14px; color:#5C6B7E; margin-bottom:14px;">NTT Data (EBS Romania)</div>
             <p style="margin:0; max-width:720px; font-size:15.5px; line-height:1.65; color:#97A6B8;">Led a Lotus Notes → SharePoint 2013 migration with approval-task workflows calling external WCF services. C#/.NET 4.5, ASP.NET, WWF, LINQ, PowerShell, CAML.</p>
           </div>
@@ -325,7 +334,7 @@
           <div data-fade class="journey-item" style="position:relative; padding:0 0 6px 48px;">
             <span data-tl-dot style="position:absolute; left:0; top:5px; width:16px; height:16px; border-radius:50%; background:#090D13; border:2px solid rgba(255,255,255,0.2); box-sizing:border-box;"></span>
             <div style="font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.12em; color:#34D399; margin-bottom:10px;">2010 — 2013</div>
-            <h3 style="margin:0 0 4px; font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,24px); letter-spacing:-.01em; color:#E8EDF2;">B.Sc. Computer Science</h3>
+            <h3 style="margin:0 0 4px; font-family:'Clash Display',sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,24px); letter-spacing:-.01em; color:#E8EDF2;">B.Sc. Computer Science</h3>
             <div style="font-size:14px; color:#5C6B7E; margin-bottom:14px;">Babeș-Bolyai University, Cluj-Napoca</div>
             <p style="margin:0; max-width:720px; font-size:15.5px; line-height:1.65; color:#97A6B8;">Later complemented by 12-course leadership training and an 8-course consultant track — team development, communication, client engagement, and solution consulting.</p>
           </div>
@@ -338,7 +347,7 @@
       <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background:radial-gradient(760px 420px at 50% 8%, rgba(52,211,153,0.1), transparent 65%);"></div>
       <div style="position:relative; max-width:1360px; margin:0 auto; padding:0 clamp(20px,4vw,40px);">
         <div data-fade style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.2em; color:#34D399; margin-bottom:26px;">06 — CONTACT</div>
-        <h2 aria-label="Let's talk" style="margin:0 0 36px; font-family:'Syne',sans-serif; font-weight:800; letter-spacing:-.035em; line-height:.92; color:#E8EDF2;">
+        <h2 aria-label="Let's talk" style="margin:0 0 36px; font-family:'Clash Display',sans-serif; font-weight:800; letter-spacing:-.035em; line-height:.92; color:#E8EDF2;">
           <span id="ctLine1" aria-hidden="true" style="display:flex; overflow:hidden; font-size:clamp(58px,13vw,200px); padding:0.06em 0;"></span>
           <span id="ctLine2" aria-hidden="true" style="display:flex; overflow:hidden; font-size:clamp(58px,13vw,200px); padding:0.06em 0;"></span>
         </h2>
@@ -354,7 +363,7 @@
         <div style="height:1px; background:rgba(255,255,255,0.1);"></div>
         <div class="foot-row" style="display:flex; align-items:center; justify-content:space-between; gap:18px; padding:32px 0 44px;">
           <div style="display:flex; align-items:baseline; gap:14px;">
-            <span style="font-family:'Syne',sans-serif; font-weight:800; font-size:16px; color:#E8EDF2;">BC<span style="color:#34D399;">.</span></span>
+            <span style="font-family:'Clash Display',sans-serif; font-weight:800; font-size:16px; color:#E8EDF2;">BC<span style="color:#34D399;">.</span></span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#5C6B7E; letter-spacing:.06em;">Bogdan-Nicolae Cotoarba — Cluj-Napoca, RO</span>
           </div>
           <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#5C6B7E; letter-spacing:.1em;">RO — NATIVE / EN — ADVANCED / DE — VERY GOOD</span>
@@ -484,7 +493,7 @@
       num.style.cssText = "font-family:'JetBrains Mono',monospace; font-size:11px; color:#34D399; letter-spacing:.1em;";
       num.textContent = g.n;
       var label = document.createElement('span');
-      label.style.cssText = "font-family:'Syne',sans-serif; font-weight:700; font-size:17px; letter-spacing:.01em; color:#E8EDF2;";
+      label.style.cssText = "font-family:'Clash Display',sans-serif; font-weight:700; font-size:17px; letter-spacing:.01em; color:#E8EDF2;";
       label.textContent = g.label;
       left.appendChild(num);
       left.appendChild(label);
@@ -571,16 +580,6 @@
             onUpdate: function () { el.textContent = Math.round(obj.v).toLocaleString('en-US') + suffix; },
           });
         },
-      });
-    });
-
-    var cards = q('[data-card]');
-    cards.forEach(function (card, i) {
-      if (i === cards.length - 1) return;
-      var next = cards[i + 1];
-      gsap.to(card, {
-        scale: 0.94, autoAlpha: 0.5, transformOrigin: 'center top', ease: 'none',
-        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 140px', scrub: true },
       });
     });
 
